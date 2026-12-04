@@ -1,0 +1,10 @@
+const BASE = import.meta.env.VITE_API_URL || "";
+export async function api(path, options = {}) {
+  const token = localStorage.getItem("mehfilmap_token");
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(`${BASE}/api${path}`, { ...options, headers });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || "Something went wrong. Please try again.");
+  return data;
+}
